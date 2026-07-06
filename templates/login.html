@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<!-- BEGIN #page-header -->
+<div id="page-header" class="section-container page-header-container bg-black">
+    <div class="page-header-cover">
+        <img src="{% static 'assets/img/my-account-cover.jpg' %}" alt="" />
+    </div>
+    <div class="container">
+        <h1 class="page-header"><b>Sign</b> In</h1>
+    </div>
+</div>
+<!-- END #page-header -->
+
+<!-- BEGIN #login -->
+<div id="login" class="section-container p-t-20">
+    <div class="container">
+
+        <!-- BEGIN breadcrumb -->
+        <ul class="breadcrumb m-b-10 f-s-12">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li class="active">Login</li>
+        </ul>
+        <!-- END breadcrumb -->
+
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+
+                <h4 class="m-t-0">Login to Your Account</h4>
+                <p class="m-b-20 f-s-13 text-muted">Enter your credentials to access your account.</p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}">
+                            <i class="fa {% if message.tags == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %} m-r-5"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form class="form-horizontal" method="POST" action="/login/">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Username <span class="text-danger">*</span></label>
+                        <div class="col-md-9">
+                            <input type="text" class="form-control" name="username" placeholder="Enter your username" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Password <span class="text-danger">*</span></label>
+                        <div class="col-md-9">
+                            <input type="password" class="form-control" name="password" placeholder="Enter your password" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-9 col-md-offset-3">
+                            <div class="clearfix m-b-15">
+                                <a href="/forget_password/" class="pull-right f-s-12 text-muted">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-inverse btn-lg btn-block">Sign In</button>
+                        </div>
+                    </div>
+                </form>
+
+                <hr />
+                <p class="text-center f-s-13">
+                    Don't have an account?
+                    <a href="/register/" class="text-inverse"><b>Create Account</b></a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- END #login -->
+
+{% endblock %}
